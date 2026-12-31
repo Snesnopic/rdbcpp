@@ -216,6 +216,11 @@ bool pack(const fs::path& input_dir, const fs::path& output) {
 }
 
 int main(int argc, char* argv[]) {
+    if (argc < 2) {
+        print_usage(std::cout);
+        return EXIT_SUCCESS;
+    }
+
     if (argc == 2) {
         const std::string arg = argv[1];
         if (arg == "--version") {
